@@ -4,3 +4,4 @@ pydantic-settings
 pinecone>=10.1.0,<11
 fastembed
 tokenizers
+groq

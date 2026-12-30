@@ -9,6 +9,9 @@ from config import settings
 from embeddings import EmbeddingService
 from retrieval import Retriever, RetrievalMode
 
+from groq import APIError
+from rag import RAGService, VersionError
+
 
 class SearchRequest(BaseModel):
 
@@ -22,6 +25,11 @@ class SearchRequest(BaseModel):
 
     product: str = "payment-api"
     version: str | None = None
+
+
+class AskRequest(SearchRequest):
+
+    version_aware: bool = True
 
 
 @asynccontextmanager
@@ -42,12 +50,16 @@ async def lifespan(app: FastAPI):
             app.state.index = index
             app.state.retriever = retriever
 
+            rag = RAGService(retriever)
+            app.state.rag = rag
+
             print("ReleaseLens initialized successfully")
 
-            yield
-
+            try:
+                yield
+            finally:
+                rag.close()
     finally:
-
         pc.close()
 
 
@@ -116,3 +128,30 @@ def search(payload: SearchRequest, request: Request):
         "latency_ms": round((perf_counter() - started) * 1000, 2),
         "results": results,
     }
+
+
+@app.post("/api/ask")
+def ask(payload: AskRequest, request: Request):
+
+    rag: RAGService = request.app.state.rag
+
+    try:
+
+        return rag.ask(
+            query=payload.query,
+            product=payload.product,
+            version=payload.version,
+            mode=payload.mode,
+            top_k=payload.top_k,
+            version_aware=payload.version_aware,
+        )
+
+    except VersionError as exc:
+
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    except (PineconeError, APIError) as exc:
+
+        raise HTTPException(
+            status_code=503, detail="Retrieval or generation service unavailable"
+        ) from exc

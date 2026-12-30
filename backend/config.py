@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dimension: int = 384
 
+    groq_api_key: SecretStr
+    groq_model: str = "openai/gpt-oss-20b"
+
     model_config = SettingsConfigDict(
         env_file=Path(__file__).with_name(".env"),
         env_file_encoding="utf-8",
