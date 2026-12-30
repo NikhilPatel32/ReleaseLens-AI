@@ -1,0 +1,74 @@
+[
+    {
+        "id": "payments-v1-auth",
+        "product": "payment-api",
+        "version": "v1.0",
+        "release_date": "2024-01-15",
+        "source": "authentication.md",
+        "text": "Payment API v1.0 authenticates requests using an API key. Clients must include the key in the X-API-Key request header. API keys do not expire automatically. JWT and OAuth 2.0 authentication are not supported."
+    },
+    {
+        "id": "payments-v1-limits",
+        "product": "payment-api",
+        "version": "v1.0",
+        "release_date": "2024-01-15",
+        "source": "rate-limits.md",
+        "text": "Payment API v1.0 allows a maximum of 100 requests per minute per API key. Requests exceeding this limit return HTTP 429. Clients should wait 60 seconds before retrying."
+    },
+    {
+        "id": "payments-v1-refunds",
+        "product": "payment-api",
+        "version": "v1.0",
+        "release_date": "2024-01-15",
+        "source": "refunds.md",
+        "text": "Payment API v1.0 supports full refunds through POST /refund. Partial refunds are not supported. Refund requests must be submitted within 7 days of the original payment."
+    },
+    {
+        "id": "payments-v2-auth",
+        "product": "payment-api",
+        "version": "v2.0",
+        "release_date": "2025-06-10",
+        "source": "authentication.md",
+        "text": "Payment API v2.0 uses JWT bearer tokens. Clients obtain a token through POST /auth/token and send it in the Authorization header. Tokens expire after 60 minutes. The X-API-Key authentication mechanism from v1.0 is no longer supported."
+    },
+    {
+        "id": "payments-v2-limits",
+        "product": "payment-api",
+        "version": "v2.0",
+        "release_date": "2025-06-10",
+        "source": "rate-limits.md",
+        "text": "Payment API v2.0 supports 500 requests per minute per authenticated client. When the limit is exceeded, the API returns HTTP 429 with a Retry-After header. Clients should respect the specified retry interval."
+    },
+    {
+        "id": "payments-v2-refunds",
+        "product": "payment-api",
+        "version": "v2.0",
+        "release_date": "2025-06-10",
+        "source": "refunds.md",
+        "text": "Payment API v2.0 supports full and partial refunds through POST /refunds. The refund window has been extended to 14 days from the original payment. Refund requests require a transaction ID."
+    },
+    {
+        "id": "payments-v3-auth",
+        "product": "payment-api",
+        "version": "v3.0",
+        "release_date": "2026-10-01",
+        "source": "authentication.md",
+        "text": "Payment API v3.0 uses OAuth 2.0 client credentials authentication. Clients obtain access tokens through POST /oauth/token. Access tokens expire after 30 minutes. The standalone JWT authentication endpoint from v2.0 has been removed."
+    },
+    {
+        "id": "payments-v3-limits",
+        "product": "payment-api",
+        "version": "v3.0",
+        "release_date": "2026-10-01",
+        "source": "rate-limits.md",
+        "text": "Payment API v3.0 supports 1000 requests per minute per authenticated client. Rate-limit responses include X-RateLimit-Remaining and Retry-After headers. Clients should implement exponential backoff for repeated HTTP 429 responses."
+    },
+    {
+        "id": "payments-v3-refunds",
+        "product": "payment-api",
+        "version": "v3.0",
+        "release_date": "2026-10-01",
+        "source": "refunds.md",
+        "text": "Payment API v3.0 supports full and partial refunds through POST /payments/{payment_id}/refunds. Refund requests are permitted within 30 days of the original payment. An Idempotency-Key header is required to prevent duplicate refunds."
+    }
+]
