@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "case-001",
+    "query": "For v1.0, What authentication mechanism is used?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-auth"
+    ],
+    "patterns": [
+      "\\bapi[ -]?key\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-002",
+    "query": "For v1.0, How should a client authenticate requests?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-auth"
+    ],
+    "patterns": [
+      "\\bapi[ -]?key\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-003",
+    "query": "For v2.0, What authentication mechanism is used?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-auth"
+    ],
+    "patterns": [
+      "\\bJWT\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-004",
+    "query": "For v2.0, How should a client authenticate requests?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-auth"
+    ],
+    "patterns": [
+      "\\bJWT\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-005",
+    "query": "For v3.0, What authentication mechanism is used?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-auth"
+    ],
+    "patterns": [
+      "\\bOAuth\\s*2\\.0\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-006",
+    "query": "For v3.0, How should a client authenticate requests?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-auth"
+    ],
+    "patterns": [
+      "\\bOAuth\\s*2\\.0\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-007",
+    "query": "What authentication mechanism is used?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-auth"
+    ],
+    "patterns": [
+      "\\bOAuth\\s*2\\.0\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-008",
+    "query": "Compare v1.0 and v3.0: What authentication mechanism is used?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-auth",
+      "payments-v3-auth"
+    ],
+    "patterns": [
+      "\\bapi[ -]?key\\b",
+      "\\bOAuth\\s*2\\.0\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-009",
+    "query": "For v1.0, What is the API rate limit?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-limits"
+    ],
+    "patterns": [
+      "\\b100\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-010",
+    "query": "For v1.0, How many requests per minute are allowed?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-limits"
+    ],
+    "patterns": [
+      "\\b100\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-011",
+    "query": "For v2.0, What is the API rate limit?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-limits"
+    ],
+    "patterns": [
+      "\\b500\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-012",
+    "query": "For v2.0, How many requests per minute are allowed?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-limits"
+    ],
+    "patterns": [
+      "\\b500\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-013",
+    "query": "For v3.0, What is the API rate limit?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-limits"
+    ],
+    "patterns": [
+      "\\b1,?000\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-014",
+    "query": "For v3.0, How many requests per minute are allowed?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-limits"
+    ],
+    "patterns": [
+      "\\b1,?000\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-015",
+    "query": "What is the API rate limit?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-limits"
+    ],
+    "patterns": [
+      "\\b1,?000\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-016",
+    "query": "Compare v1.0 and v3.0: What is the API rate limit?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-limits",
+      "payments-v3-limits"
+    ],
+    "patterns": [
+      "\\b100\\b",
+      "\\b1,?000\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-017",
+    "query": "For v1.0, What is the refund window?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-refunds"
+    ],
+    "patterns": [
+      "\\b7\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-018",
+    "query": "For v1.0, How long can a customer request a refund?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-refunds"
+    ],
+    "patterns": [
+      "\\b7\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-019",
+    "query": "For v2.0, What is the refund window?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-refunds"
+    ],
+    "patterns": [
+      "\\b14\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-020",
+    "query": "For v2.0, How long can a customer request a refund?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-refunds"
+    ],
+    "patterns": [
+      "\\b14\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-021",
+    "query": "For v3.0, What is the refund window?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-refunds"
+    ],
+    "patterns": [
+      "\\b30\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-022",
+    "query": "For v3.0, How long can a customer request a refund?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-refunds"
+    ],
+    "patterns": [
+      "\\b30\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-023",
+    "query": "What is the refund window?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-refunds"
+    ],
+    "patterns": [
+      "\\b30\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-024",
+    "query": "Compare v1.0 and v3.0: What is the refund window?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-refunds",
+      "payments-v3-refunds"
+    ],
+    "patterns": [
+      "\\b7\\s+days?\\b",
+      "\\b30\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-025",
+    "query": "For v1.0, Which webhook signature algorithm is used?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-webhooks"
+    ],
+    "patterns": [
+      "HMAC-SHA1"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-026",
+    "query": "For v1.0, How are webhook signatures verified?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-webhooks"
+    ],
+    "patterns": [
+      "HMAC-SHA1"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-027",
+    "query": "For v2.0, Which webhook signature algorithm is used?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-webhooks"
+    ],
+    "patterns": [
+      "HMAC-SHA256"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-028",
+    "query": "For v2.0, How are webhook signatures verified?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-webhooks"
+    ],
+    "patterns": [
+      "HMAC-SHA256"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-029",
+    "query": "For v3.0, Which webhook signature algorithm is used?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-webhooks"
+    ],
+    "patterns": [
+      "Ed25519"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-030",
+    "query": "For v3.0, How are webhook signatures verified?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-webhooks"
+    ],
+    "patterns": [
+      "Ed25519"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-031",
+    "query": "Which webhook signature algorithm is used?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-webhooks"
+    ],
+    "patterns": [
+      "Ed25519"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-032",
+    "query": "Compare v1.0 and v3.0: Which webhook signature algorithm is used?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-webhooks",
+      "payments-v3-webhooks"
+    ],
+    "patterns": [
+      "HMAC-SHA1",
+      "Ed25519"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-033",
+    "query": "For v1.0, What is the default pagination page size?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-pagination"
+    ],
+    "patterns": [
+      "\\b25\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-034",
+    "query": "For v1.0, How many records are returned per page by default?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-pagination"
+    ],
+    "patterns": [
+      "\\b25\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-035",
+    "query": "For v2.0, What is the default pagination page size?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-pagination"
+    ],
+    "patterns": [
+      "\\b50\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-036",
+    "query": "For v2.0, How many records are returned per page by default?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-pagination"
+    ],
+    "patterns": [
+      "\\b50\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-037",
+    "query": "For v3.0, What is the default pagination page size?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-pagination"
+    ],
+    "patterns": [
+      "\\b100\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-038",
+    "query": "For v3.0, How many records are returned per page by default?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-pagination"
+    ],
+    "patterns": [
+      "\\b100\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-039",
+    "query": "What is the default pagination page size?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-pagination"
+    ],
+    "patterns": [
+      "\\b100\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-040",
+    "query": "Compare v1.0 and v3.0: What is the default pagination page size?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-pagination",
+      "payments-v3-pagination"
+    ],
+    "patterns": [
+      "\\b25\\b",
+      "\\b100\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-041",
+    "query": "For v1.0, What is the request timeout?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-timeout"
+    ],
+    "patterns": [
+      "\\b10\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-042",
+    "query": "For v1.0, How long can an API request run before timing out?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-timeout"
+    ],
+    "patterns": [
+      "\\b10\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-043",
+    "query": "For v2.0, What is the request timeout?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-timeout"
+    ],
+    "patterns": [
+      "\\b20\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-044",
+    "query": "For v2.0, How long can an API request run before timing out?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-timeout"
+    ],
+    "patterns": [
+      "\\b20\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-045",
+    "query": "For v3.0, What is the request timeout?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-timeout"
+    ],
+    "patterns": [
+      "\\b45\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-046",
+    "query": "For v3.0, How long can an API request run before timing out?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-timeout"
+    ],
+    "patterns": [
+      "\\b45\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-047",
+    "query": "What is the request timeout?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-timeout"
+    ],
+    "patterns": [
+      "\\b45\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-048",
+    "query": "Compare v1.0 and v3.0: What is the request timeout?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-timeout",
+      "payments-v3-timeout"
+    ],
+    "patterns": [
+      "\\b10\\s+seconds?\\b",
+      "\\b45\\s+seconds?\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-049",
+    "query": "For v1.0, What is the dispute submission window?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-disputes"
+    ],
+    "patterns": [
+      "\\b15\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-050",
+    "query": "For v1.0, How long does a customer have to submit a dispute?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-disputes"
+    ],
+    "patterns": [
+      "\\b15\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-051",
+    "query": "For v2.0, What is the dispute submission window?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-disputes"
+    ],
+    "patterns": [
+      "\\b30\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-052",
+    "query": "For v2.0, How long does a customer have to submit a dispute?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-disputes"
+    ],
+    "patterns": [
+      "\\b30\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-053",
+    "query": "For v3.0, What is the dispute submission window?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-disputes"
+    ],
+    "patterns": [
+      "\\b45\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-054",
+    "query": "For v3.0, How long does a customer have to submit a dispute?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-disputes"
+    ],
+    "patterns": [
+      "\\b45\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-055",
+    "query": "What is the dispute submission window?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-disputes"
+    ],
+    "patterns": [
+      "\\b45\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-056",
+    "query": "Compare v1.0 and v3.0: What is the dispute submission window?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-disputes",
+      "payments-v3-disputes"
+    ],
+    "patterns": [
+      "\\b15\\s+days?\\b",
+      "\\b45\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-057",
+    "query": "For v1.0, What is the default settlement currency?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-currency"
+    ],
+    "patterns": [
+      "USD"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-058",
+    "query": "For v1.0, Which currency is used for settlement by default?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-currency"
+    ],
+    "patterns": [
+      "USD"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-059",
+    "query": "For v2.0, What is the default settlement currency?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-currency"
+    ],
+    "patterns": [
+      "EUR"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-060",
+    "query": "For v2.0, Which currency is used for settlement by default?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-currency"
+    ],
+    "patterns": [
+      "EUR"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-061",
+    "query": "For v3.0, What is the default settlement currency?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-currency"
+    ],
+    "patterns": [
+      "GBP"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-062",
+    "query": "For v3.0, Which currency is used for settlement by default?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-currency"
+    ],
+    "patterns": [
+      "GBP"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-063",
+    "query": "What is the default settlement currency?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-currency"
+    ],
+    "patterns": [
+      "GBP"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-064",
+    "query": "Compare v1.0 and v3.0: What is the default settlement currency?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-currency",
+      "payments-v3-currency"
+    ],
+    "patterns": [
+      "USD",
+      "GBP"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-065",
+    "query": "For v1.0, What is the reconciliation export format?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-exports"
+    ],
+    "patterns": [
+      "CSV"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-066",
+    "query": "For v1.0, In which file format can reconciliation data be exported?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-exports"
+    ],
+    "patterns": [
+      "CSV"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-067",
+    "query": "For v2.0, What is the reconciliation export format?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-exports"
+    ],
+    "patterns": [
+      "JSON"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-068",
+    "query": "For v2.0, In which file format can reconciliation data be exported?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-exports"
+    ],
+    "patterns": [
+      "JSON"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-069",
+    "query": "For v3.0, What is the reconciliation export format?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-exports"
+    ],
+    "patterns": [
+      "Parquet"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-070",
+    "query": "For v3.0, In which file format can reconciliation data be exported?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-exports"
+    ],
+    "patterns": [
+      "Parquet"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-071",
+    "query": "What is the reconciliation export format?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-exports"
+    ],
+    "patterns": [
+      "Parquet"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-072",
+    "query": "Compare v1.0 and v3.0: What is the reconciliation export format?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-exports",
+      "payments-v3-exports"
+    ],
+    "patterns": [
+      "CSV",
+      "Parquet"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-073",
+    "query": "For v1.0, What is the settlement processing duration?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-settlement"
+    ],
+    "patterns": [
+      "\\b3\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-074",
+    "query": "For v1.0, How many business days does settlement take?",
+    "versions": [
+      "v1.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-settlement"
+    ],
+    "patterns": [
+      "\\b3\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-075",
+    "query": "For v2.0, What is the settlement processing duration?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-settlement"
+    ],
+    "patterns": [
+      "\\b2\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-076",
+    "query": "For v2.0, How many business days does settlement take?",
+    "versions": [
+      "v2.0"
+    ],
+    "gold_document_ids": [
+      "payments-v2-settlement"
+    ],
+    "patterns": [
+      "\\b2\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-077",
+    "query": "For v3.0, What is the settlement processing duration?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-settlement"
+    ],
+    "patterns": [
+      "\\b1\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-078",
+    "query": "For v3.0, How many business days does settlement take?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-settlement"
+    ],
+    "patterns": [
+      "\\b1\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "explicit_version"
+  },
+  {
+    "id": "case-079",
+    "query": "What is the settlement processing duration?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v3-settlement"
+    ],
+    "patterns": [
+      "\\b1\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "latest_version"
+  },
+  {
+    "id": "case-080",
+    "query": "Compare v1.0 and v3.0: What is the settlement processing duration?",
+    "versions": [
+      "v1.0",
+      "v3.0"
+    ],
+    "gold_document_ids": [
+      "payments-v1-settlement",
+      "payments-v3-settlement"
+    ],
+    "patterns": [
+      "\\b3\\s+business\\s+days?\\b",
+      "\\b1\\s+business\\s+days?\\b"
+    ],
+    "answerable": true,
+    "category": "version_comparison"
+  },
+  {
+    "id": "case-081",
+    "query": "Does the API support cryptocurrency payments?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-082",
+    "query": "What is the maximum transaction amount?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-083",
+    "query": "Does the API support biometric authentication?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-084",
+    "query": "Which database engine stores transactions?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-085",
+    "query": "Does the API provide automatic tax calculation?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-086",
+    "query": "What is the uptime SLA?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-087",
+    "query": "Which countries are supported?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-088",
+    "query": "Does the API support recurring subscriptions?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-089",
+    "query": "What is the transaction processing fee?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "id": "case-090",
+    "query": "Does the API provide fraud detection scores?",
+    "versions": [
+      "v3.0"
+    ],
+    "gold_document_ids": [],
+    "patterns": [],
+    "answerable": false,
+    "category": "unanswerable"
+  }
+]

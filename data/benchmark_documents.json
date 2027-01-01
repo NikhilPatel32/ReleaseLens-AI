@@ -1,0 +1,170 @@
+[
+  {
+    "id": "payments-v1-webhooks",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "webhooks.md",
+    "text": "Payment API v1.0. Webhook signatures use HMAC-SHA1."
+  },
+  {
+    "id": "payments-v2-webhooks",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "webhooks.md",
+    "text": "Payment API v2.0. Webhook signatures use HMAC-SHA256."
+  },
+  {
+    "id": "payments-v3-webhooks",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "webhooks.md",
+    "text": "Payment API v3.0. Webhook signatures use Ed25519."
+  },
+  {
+    "id": "payments-v1-pagination",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "pagination.md",
+    "text": "Payment API v1.0. The default pagination page size is 25 records."
+  },
+  {
+    "id": "payments-v2-pagination",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "pagination.md",
+    "text": "Payment API v2.0. The default pagination page size is 50 records."
+  },
+  {
+    "id": "payments-v3-pagination",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "pagination.md",
+    "text": "Payment API v3.0. The default pagination page size is 100 records."
+  },
+  {
+    "id": "payments-v1-timeout",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "timeout.md",
+    "text": "Payment API v1.0. The request timeout is 10 seconds."
+  },
+  {
+    "id": "payments-v2-timeout",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "timeout.md",
+    "text": "Payment API v2.0. The request timeout is 20 seconds."
+  },
+  {
+    "id": "payments-v3-timeout",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "timeout.md",
+    "text": "Payment API v3.0. The request timeout is 45 seconds."
+  },
+  {
+    "id": "payments-v1-disputes",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "disputes.md",
+    "text": "Payment API v1.0. Disputes must be submitted within 15 days."
+  },
+  {
+    "id": "payments-v2-disputes",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "disputes.md",
+    "text": "Payment API v2.0. Disputes must be submitted within 30 days."
+  },
+  {
+    "id": "payments-v3-disputes",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "disputes.md",
+    "text": "Payment API v3.0. Disputes must be submitted within 45 days."
+  },
+  {
+    "id": "payments-v1-currency",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "currency.md",
+    "text": "Payment API v1.0. The default settlement currency is USD."
+  },
+  {
+    "id": "payments-v2-currency",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "currency.md",
+    "text": "Payment API v2.0. The default settlement currency is EUR."
+  },
+  {
+    "id": "payments-v3-currency",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "currency.md",
+    "text": "Payment API v3.0. The default settlement currency is GBP."
+  },
+  {
+    "id": "payments-v1-exports",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "exports.md",
+    "text": "Payment API v1.0. Reconciliation exports use CSV format."
+  },
+  {
+    "id": "payments-v2-exports",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "exports.md",
+    "text": "Payment API v2.0. Reconciliation exports use JSON format."
+  },
+  {
+    "id": "payments-v3-exports",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "exports.md",
+    "text": "Payment API v3.0. Reconciliation exports use Parquet format."
+  },
+  {
+    "id": "payments-v1-settlement",
+    "product": "payment-api",
+    "version": "v1.0",
+    "release_date": "2024-01-15",
+    "source": "settlement.md",
+    "text": "Payment API v1.0. Settlement completes within 3 business days."
+  },
+  {
+    "id": "payments-v2-settlement",
+    "product": "payment-api",
+    "version": "v2.0",
+    "release_date": "2025-06-10",
+    "source": "settlement.md",
+    "text": "Payment API v2.0. Settlement completes within 2 business days."
+  },
+  {
+    "id": "payments-v3-settlement",
+    "product": "payment-api",
+    "version": "v3.0",
+    "release_date": "2026-10-01",
+    "source": "settlement.md",
+    "text": "Payment API v3.0. Settlement completes within 1 business day."
+  }
+]

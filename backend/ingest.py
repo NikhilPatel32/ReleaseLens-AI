@@ -26,17 +26,23 @@ class Document(BaseModel):
 
 
 def load_documents() -> list[Document]:
+    raw_documents = []
 
-    with DATA_PATH.open("r", encoding="utf-8-sig") as file:
+    paths = [DATA_PATH, DATA_PATH.with_name("benchmark_documents.json")]
 
-        data = json.load(file)
+    for path in paths:
+        if path != DATA_PATH and not path.exists():
+            continue
 
-    documents = [Document.model_validate(item) for item in data]
+        with path.open("r", encoding="utf-8-sig") as file:
+            raw_documents.extend(json.load(file))
 
-    ids = [doc.id for doc in documents]
+    documents = [Document.model_validate(item) for item in raw_documents]
+
+    ids = [document.id for document in documents]
 
     if len(ids) != len(set(ids)):
-        raise ValueError("Duplicate document IDs")
+        raise ValueError("Duplicate document IDs found")
 
     return documents
 
