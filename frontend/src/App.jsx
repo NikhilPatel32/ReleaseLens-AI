@@ -123,7 +123,7 @@ function CitationCard({ citation, index }) {
       </span>
 
       <span className="citation-number">
-        [{index + 1}]
+        [{citation.source_id || `S${index + 1}`}]
       </span>
     </div>
   );
