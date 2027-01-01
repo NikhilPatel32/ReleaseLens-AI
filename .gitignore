@@ -1,18 +1,26 @@
-venv/
-.venv/
-__pycache__/
-*.pyc
-
+# Secrets
 .env
 .env.*
 !.env.example
 
-.vscode/
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
 .pytest_cache/
 
+# Frontend
 node_modules/
 dist/
+.vercel/
 
+# IDE
+.vscode/
+.idea/
+
+# Logs and caches
 *.log
+.cache/
 
 eval_results/
