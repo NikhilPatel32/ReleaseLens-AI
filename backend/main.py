@@ -74,6 +74,8 @@ allowed_origins = [
     if origin.strip()
 ]
 
+print("Configured CORS origins:", allowed_origins)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
@@ -172,3 +174,12 @@ def ask(payload: AskRequest, request: Request):
         raise HTTPException(
             status_code=503, detail="Retrieval or generation service unavailable"
         ) from exc
+
+
+app = CORSMiddleware(
+    app=app,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
