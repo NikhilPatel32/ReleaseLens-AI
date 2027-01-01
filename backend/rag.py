@@ -220,154 +220,159 @@ class RAGService:
 
         return first_results + second_results
 
+    def generate_answer(
+        self, query: str, versions: list[str], chunks: list[dict]
+    ) -> dict:
 
-def generate_answer(self, query: str, versions: list[str], chunks: list[dict]) -> dict:
+        token_usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
 
-    token_usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
-
-    def empty_answer(status="insufficient_evidence", message=INSUFFICIENT_EVIDENCE):
-        return {
-            "answer": message,
-            "answerable": False,
-            "status": status,
-            "citations": [],
-            "token_usage": token_usage,
-        }
-
-    # Ensure evidence exists for every requested version.
-    retrieved_versions = {chunk["version"] for chunk in chunks}
-
-    if not set(versions).issubset(retrieved_versions):
-        return empty_answer()
-
-    source_map = {f"S{index}": chunk for index, chunk in enumerate(chunks, start=1)}
-
-    context = [
-        {
-            "source_id": source_id,
-            "version": chunk["version"],
-            "source": chunk["source"],
-            "text": chunk["text"],
-        }
-        for source_id, chunk in source_map.items()
-    ]
-
-    options = {}
-
-    if settings.groq_model.startswith("openai/gpt-oss"):
-        options["reasoning_effort"] = "low"
-
-    # Maximum two generation attempts.
-    for attempt in range(2):
-
-        prompt = SYSTEM_PROMPT
-
-        if attempt == 1:
-            prompt += """
-            Your previous response failed validation.
-
-            Carefully regenerate the answer.
-
-            Follow the exact JSON schema.
-            Use only the supplied source IDs.
-            Ensure citations cover every requested version.
-            Return empty claims if evidence is insufficient.
-            """
-
-        response = self.llm.chat.completions.create(
-            model=settings.groq_model,
-            messages=[
-                {"role": "system", "content": prompt},
-                {
-                    "role": "user",
-                    "content": json.dumps(
-                        {
-                            "question": query,
-                            "requested_versions": versions,
-                            "sources": context,
-                        }
-                    ),
-                },
-            ],
-            temperature=0,
-            max_completion_tokens=2048,
-            response_format={"type": "json_object"},
-            **options,
-        )
-
-        # Accumulate token usage across both attempts.
-        if response.usage:
-            token_usage["prompt_tokens"] += response.usage.prompt_tokens or 0
-            token_usage["completion_tokens"] += response.usage.completion_tokens or 0
-            token_usage["total_tokens"] += response.usage.total_tokens or 0
-
-        try:
-            choice = response.choices[0]
-
-            if choice.finish_reason != "stop":
-                raise ValueError("Incomplete LLM response")
-
-            draft = AnswerDraft.model_validate_json(choice.message.content or "{}")
-
-            # Valid abstention does not require a retry.
-            if not draft.claims:
-                return empty_answer()
-
-            answer_parts = []
-            citations = {}
-
-            for claim in draft.claims:
-
-                markers = []
-
-                for source_id in dict.fromkeys(claim.source_ids):
-
-                    if source_id not in source_map:
-                        raise ValueError(f"Unknown citation: {source_id}")
-
-                    source = source_map[source_id]
-
-                    if source["version"] not in versions:
-                        raise ValueError("Citation belongs to an incompatible version")
-
-                    citations[source_id] = {"source_id": source_id, **source}
-
-                    markers.append(f"[{source_id}]")
-
-                answer_parts.append(claim.text + " " + " ".join(markers))
-
-            cited_versions = {source["version"] for source in citations.values()}
-
-            if not set(versions).issubset(cited_versions):
-
-                missing_versions = set(versions) - cited_versions
-
-                raise ValueError(
-                    f"Missing citations for versions: " f"{missing_versions}"
-                )
-
+        def empty_answer(status="insufficient_evidence", message=INSUFFICIENT_EVIDENCE):
             return {
-                "answer": "\n\n".join(answer_parts),
-                "answerable": True,
-                "status": "answered",
-                "citations": list(citations.values()),
+                "answer": message,
+                "answerable": False,
+                "status": status,
+                "citations": [],
                 "token_usage": token_usage,
             }
 
-        except (ValidationError, ValueError) as exc:
+        # Ensure evidence exists for every requested version.
+        retrieved_versions = {chunk["version"] for chunk in chunks}
 
-            logger.warning(
-                "Answer validation failed on attempt %d: %s",
-                attempt + 1,
-                type(exc).__name__,
+        if not set(versions).issubset(retrieved_versions):
+            return empty_answer()
+
+        source_map = {f"S{index}": chunk for index, chunk in enumerate(chunks, start=1)}
+
+        context = [
+            {
+                "source_id": source_id,
+                "version": chunk["version"],
+                "source": chunk["source"],
+                "text": chunk["text"],
+            }
+            for source_id, chunk in source_map.items()
+        ]
+
+        options = {}
+
+        if settings.groq_model.startswith("openai/gpt-oss"):
+            options["reasoning_effort"] = "low"
+
+        # Maximum two generation attempts.
+        for attempt in range(2):
+
+            prompt = SYSTEM_PROMPT
+
+            if attempt == 1:
+                prompt += """
+                Your previous response failed validation.
+
+                Carefully regenerate the answer.
+
+                Follow the exact JSON schema.
+                Use only the supplied source IDs.
+                Ensure citations cover every requested version.
+                Return empty claims if evidence is insufficient.
+                """
+
+            response = self.llm.chat.completions.create(
+                model=settings.groq_model,
+                messages=[
+                    {"role": "system", "content": prompt},
+                    {
+                        "role": "user",
+                        "content": json.dumps(
+                            {
+                                "question": query,
+                                "requested_versions": versions,
+                                "sources": context,
+                            }
+                        ),
+                    },
+                ],
+                temperature=0,
+                max_completion_tokens=2048,
+                response_format={"type": "json_object"},
+                **options,
             )
 
-            logger.debug("Validation details: %s", exc)
+            # Accumulate token usage across both attempts.
+            if response.usage:
+                token_usage["prompt_tokens"] += response.usage.prompt_tokens or 0
+                token_usage["completion_tokens"] += (
+                    response.usage.completion_tokens or 0
+                )
+                token_usage["total_tokens"] += response.usage.total_tokens or 0
 
-    # Both generation attempts failed validation.
-    return empty_answer(
-        status="invalid_answer", message="Unable to generate a valid cited answer."
-    )
+            try:
+                choice = response.choices[0]
+
+                if choice.finish_reason != "stop":
+                    raise ValueError("Incomplete LLM response")
+
+                draft = AnswerDraft.model_validate_json(choice.message.content or "{}")
+
+                # Valid abstention does not require a retry.
+                if not draft.claims:
+                    return empty_answer()
+
+                answer_parts = []
+                citations = {}
+
+                for claim in draft.claims:
+
+                    markers = []
+
+                    for source_id in dict.fromkeys(claim.source_ids):
+
+                        if source_id not in source_map:
+                            raise ValueError(f"Unknown citation: {source_id}")
+
+                        source = source_map[source_id]
+
+                        if source["version"] not in versions:
+                            raise ValueError(
+                                "Citation belongs to an incompatible version"
+                            )
+
+                        citations[source_id] = {"source_id": source_id, **source}
+
+                        markers.append(f"[{source_id}]")
+
+                    answer_parts.append(claim.text + " " + " ".join(markers))
+
+                cited_versions = {source["version"] for source in citations.values()}
+
+                if not set(versions).issubset(cited_versions):
+
+                    missing_versions = set(versions) - cited_versions
+
+                    raise ValueError(
+                        f"Missing citations for versions: " f"{missing_versions}"
+                    )
+
+                return {
+                    "answer": "\n\n".join(answer_parts),
+                    "answerable": True,
+                    "status": "answered",
+                    "citations": list(citations.values()),
+                    "token_usage": token_usage,
+                }
+
+            except (ValidationError, ValueError) as exc:
+
+                logger.warning(
+                    "Answer validation failed on attempt %d: %s",
+                    attempt + 1,
+                    type(exc).__name__,
+                )
+
+                logger.debug("Validation details: %s", exc)
+
+        # Both generation attempts failed validation.
+        return empty_answer(
+            status="invalid_answer", message="Unable to generate a valid cited answer."
+        )
 
     def ask(
         self,
